@@ -60,3 +60,12 @@
 .page-links button{border-color:#dcebe0;background:#f5faf6;color:#28543a}
 .refresh:focus,.primary:focus,.nav:focus,.page-links button:focus{outline:2px solid #4c9b68;outline-offset:2px}
 @media print{.report-school-heading{border-bottom-color:#176b3a}.report-logo{border-color:#176b3a;color:#176b3a}}
+
+/* Place the main school identity at the top of the sidebar, above navigation */
+.sidebar-school-banner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:0 0 18px;padding:8px 4px 16px;border-bottom:1px solid #e1ebe4;text-align:center}
+.sidebar-school-banner .brandicon{width:42px;height:42px;border-radius:13px}
+.sidebar-school-banner h1{margin:0;font-size:clamp(15px,1.35vw,19px);font-weight:900;letter-spacing:.25px;line-height:1.2}
+.sidebar-school-banner h1 span,.sidebar-school-banner h1 strong{color:#176b3a}
+.sidebar-school-banner p{margin:0;color:#176b3a;font-size:9px;font-weight:850;letter-spacing:1.5px}
+.sidebar .navcaption{margin-top:0}
+@media(max-width:620px){.sidebar-school-banner{gap:5px;margin-bottom:8px;padding:3px 4px 9px}.sidebar-school-banner h1{font-size:18px}.sidebar-school-banner .brandicon{width:34px;height:34px}}
