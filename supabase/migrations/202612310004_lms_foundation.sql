@@ -86,9 +86,14 @@ create table if not exists public.lms_quiz_questions (
   question_type text not null default 'multiple_choice'
     check (question_type in ('multiple_choice','true_false','short_answer')),
   options jsonb not null default '[]'::jsonb,
-  correct_answer text,
   marks numeric(7,2) not null default 1 check (marks > 0),
   sort_order integer not null default 0
+);
+
+create table if not exists public.lms_quiz_answer_keys (
+  question_id uuid primary key references public.lms_quiz_questions(id) on delete cascade,
+  correct_answer text not null,
+  created_at timestamptz not null default now()
 );
 
 create table if not exists public.lms_quiz_attempts (
@@ -146,6 +151,7 @@ alter table public.lms_assignments enable row level security;
 alter table public.lms_assignment_submissions enable row level security;
 alter table public.lms_quizzes enable row level security;
 alter table public.lms_quiz_questions enable row level security;
+alter table public.lms_quiz_answer_keys enable row level security;
 alter table public.lms_quiz_attempts enable row level security;
 alter table public.lms_quiz_answers enable row level security;
 
@@ -248,6 +254,20 @@ with check (
     where q.id = quiz_id and public.can_teach_class(q.class_id, q.subject_id))
 );
 
+drop policy if exists "LMS teachers manage quiz answer keys" on public.lms_quiz_answer_keys;
+create policy "LMS teachers manage quiz answer keys"
+on public.lms_quiz_answer_keys for all to authenticated
+using (
+  exists (select 1 from public.lms_quiz_questions qq
+    join public.lms_quizzes q on q.id = qq.quiz_id
+    where qq.id = question_id and public.can_teach_class(q.class_id, q.subject_id))
+)
+with check (
+  exists (select 1 from public.lms_quiz_questions qq
+    join public.lms_quizzes q on q.id = qq.quiz_id
+    where qq.id = question_id and public.can_teach_class(q.class_id, q.subject_id))
+);
+
 drop policy if exists "LMS students read own quiz attempts" on public.lms_quiz_attempts;
 create policy "LMS students read own quiz attempts"
 on public.lms_quiz_attempts for select to authenticated
@@ -278,5 +298,5 @@ with check (
 grant select, insert, update, delete on public.teacher_class_subjects,
   public.learning_materials, public.lms_assignments,
   public.lms_assignment_submissions, public.lms_quizzes,
-  public.lms_quiz_questions, public.lms_quiz_attempts,
+  public.lms_quiz_questions, public.lms_quiz_answer_keys, public.lms_quiz_attempts,
   public.lms_quiz_answers to authenticated;
