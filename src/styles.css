@@ -12,3 +12,23 @@
 .page-links button{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e4ebf2;border-radius:8px;background:#f8fbfe;color:#31516c;font-size:11px}
 .page-links button:hover,.breadcrumbs button:hover{color:#0878cf;background:#edf6fd}
 @media(max-width:620px){.page-links{gap:6px;padding:9px}.page-links>span{width:100%}.page-links button{font-size:10px;padding:7px}}
+
+/* School identity banner across the top of every dashboard page */
+.top{height:auto;min-height:112px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding:12px 32px}
+.school-name-banner{text-align:center;line-height:1.15}
+.school-name-banner h1{margin:0;font-size:clamp(21px,2.2vw,29px);font-weight:850;letter-spacing:1.1px}
+.school-name-banner h1 span{color:#176b3a}
+.school-name-banner h1 strong{color:#c59a28;font-weight:900}
+.school-name-banner p{margin:5px 0 0;color:#176b3a;font-size:10px;font-weight:800;letter-spacing:2.4px}
+.top-page-row{width:100%;display:flex;align-items:center;justify-content:space-between}
+.top-page-row h2{margin:4px 0;font-size:17px}
+.loginbox .brand{justify-content:center;text-align:center;gap:12px}
+.loginbox .brand>div{text-align:center}
+.loginbox .brand b{font-size:19px;line-height:1.25;letter-spacing:.35px;color:#176b3a}
+.loginbox .brand small{color:#b58a1e;font-size:10px;font-weight:800;letter-spacing:2px}
+@media(max-width:620px){
+ .top{min-height:100px;padding:10px 14px;gap:7px}
+ .school-name-banner h1{font-size:clamp(18px,5vw,23px);letter-spacing:.35px}
+ .school-name-banner p{font-size:9px;letter-spacing:1.8px}
+ .top-page-row h2{font-size:15px}
+}
