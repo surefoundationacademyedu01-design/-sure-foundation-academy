@@ -292,6 +292,7 @@ using (
 )
 with check (
   exists (select 1 from public.lms_quiz_attempts a
+    join public.lms_quiz_questions qq on qq.id = question_id and qq.quiz_id = a.quiz_id
     where a.id = attempt_id and public.can_access_student(a.student_id))
 );
 
