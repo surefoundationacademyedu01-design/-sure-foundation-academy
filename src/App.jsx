@@ -1,41 +1,41 @@
-import { useState } from 'react';
-import { LockKeyhole, School, ShieldCheck } from 'lucide-react';
-import { isSupabaseConfigured, supabase } from './lib/supabase';
+import {useCallback,useEffect,useMemo,useState} from 'react';
+import {Activity,BookOpen,CalendarCheck,CircleDollarSign,GraduationCap,LayoutDashboard,LogOut,Plus,RefreshCw,School,Search,ShieldCheck,Users,X} from 'lucide-react';
+import {isSupabaseConfigured,supabase} from './lib/supabase';
 
-export default function App() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
-
-  async function signIn(event) {
-    event.preventDefault();
-    if (!supabase) return;
-    setBusy(true);
-    setMessage('');
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setBusy(false);
-    setMessage(error ? error.message : 'Sign-in successful. Loading your account…');
-  }
-
-  return (
-    <main className="page">
-      <section className="panel">
-        <div className="brand"><span className="brand-mark"><School size={27} /></span><div><strong>SURE FOUNDATION ACADEMY</strong><small>KNOWLEDGE IS POWER</small></div></div>
-        <div className="eyebrow"><ShieldCheck size={15} /> SCHOOL MANAGEMENT PORTAL</div>
-        <h1>Welcome back</h1>
-        <p className="intro">Sign in with your school account to access the management portal.</p>
-        {!isSupabaseConfigured && <div className="notice">Supabase is not connected yet. Add the two Vercel environment variables before deploying this application.</div>}
-        <form onSubmit={signIn}>
-          <label htmlFor="email">Email address</label>
-          <input id="email" type="email" autoComplete="username" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com" />
-          <label htmlFor="password">Password</label>
-          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Enter your password" />
-          <button type="submit" disabled={!isSupabaseConfigured || busy}><LockKeyhole size={17} /> {busy ? 'Signing in…' : 'Sign in'}</button>
-        </form>
-        {message && <p className="message" role="status">{message}</p>}
-        <footer>Nursery · Primary · Junior Secondary</footer>
-      </section>
-    </main>
-  );
+const nav=[['overview','Overview',LayoutDashboard],['students','Students',GraduationCap],['classes','Classes',School],['subjects','Subjects',BookOpen],['staff','Staff',Users],['assessments','Assessments',Activity],['scores','Results',BookOpen],['attendance','Attendance',CalendarCheck],['invoices','Invoices & Fees',CircleDollarSign]];
+const cfg={
+students:{table:'students',fields:[['admission_number','Admission number','text',1],['first_name','First name','text',1],['middle_name','Middle name','text'],['last_name','Last name','text',1],['date_of_birth','Date of birth','date'],['gender','Gender','select',0,['Male','Female','Other']],['class_id','Class','classes'],['admission_date','Admission date','date'],['status','Status','select',0,['Active','Graduated','Withdrawn','Suspended']],['address','Address','text']],cols:['admission_number','first_name','last_name','gender','class_id','status']},
+classes:{table:'classes',fields:[['name','Class name','text',1],['level','School level','select',1,['Nursery','Primary','Junior Secondary']],['section','Section','text'],['academic_year','Academic year','text',1]],cols:['name','level','section','academic_year']},
+subjects:{table:'subjects',fields:[['name','Subject name','text',1],['code','Subject code','text'],['level','School level','select',1,['Nursery','Primary','Junior Secondary']]],cols:['name','code','level']},
+staff:{table:'staff',fields:[['profile_id','Staff user profile','profiles',1],['staff_number','Staff number','text'],['job_title','Job title','text',1],['employment_date','Employment date','date']],cols:['staff_number','profile_id','job_title','employment_date']},
+assessments:{table:'assessments',fields:[['class_id','Class','classes',1],['subject_id','Subject','subjects',1],['term','Term','select',1,['First Term','Second Term','Third Term']],['academic_year','Academic year','text',1]],cols:['class_id','subject_id','term','academic_year']},
+scores:{table:'scores',fields:[['assessment_id','Assessment','assessments',1],['student_id','Student','students',1],['first_ca','First CA (out of 20)','number',1],['second_ca','Second CA (out of 20)','number',1],['examination','Examination (out of 60)','number',1],['remarks','Remarks','text']],cols:['student_id','assessment_id','first_ca','second_ca','examination']},
+attendance:{table:'attendance',fields:[['student_id','Student','students',1],['class_id','Class','classes',1],['attendance_date','Date','date',1],['status','Status','select',1,['Present','Absent','Late','Excused']]],cols:['student_id','class_id','attendance_date','status']},
+invoices:{table:'invoices',fields:[['invoice_number','Invoice number','text',1],['student_id','Student','students',1],['term','Term','select',1,['First Term','Second Term','Third Term']],['academic_year','Academic year','text',1],['description','Description','text',1],['amount_due','Amount due (NGN)','number',1],['due_date','Due date','date'],['status','Status','select',1,['Unpaid','Partially Paid','Paid','Cancelled']]],cols:['invoice_number','student_id','description','amount_due','status','due_date']}
+};
+const cash=n=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(Number(n||0));
+function Stat({Icon,label,value}){return <div className="stat"><span><Icon size={20}/></span><div><small>{label}</small><b>{value}</b></div></div>}
+export default function App(){
+ const[email,setEmail]=useState(''),[password,setPassword]=useState(''),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
+ const[session,setSession]=useState(null),[profile,setProfile]=useState(null),[section,setSection]=useState('overview'),[data,setData]=useState({}),[loading,setLoading]=useState(false),[search,setSearch]=useState(''),[modal,setModal]=useState(false),[form,setForm]=useState({}),[saving,setSaving]=useState(false);
+ const loadProfile=useCallback(async s=>{if(!s?.user)return;const{data:p,error}=await supabase.from('profiles').select('*').eq('id',s.user.id).maybeSingle();if(error){setNotice('Login succeeded, but the profile lookup failed: '+error.message);return}if(!p){setNotice('Login succeeded, but no matching profile exists in the profiles table. The administrator profile needs to be checked in Supabase.');return}if(!p.is_active){setNotice('This account is inactive. Contact the school administrator.');return}setProfile(p);setNotice('')},[]);
+ useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data:{session:s}})=>{setSession(s);if(s)loadProfile(s)});const{data:{subscription}}=supabase.auth.onAuthStateChange((event,s)=>{setSession(s);if(event==='SIGNED_OUT')setProfile(null);else if(s&&event==='SIGNED_IN')loadProfile(s)});return()=>subscription.unsubscribe()},[loadProfile]);
+ const load=useCallback(async()=>{if(!profile||profile.role!=='admin')return;setLoading(true);const names=['students','classes','subjects','staff','assessments','scores','attendance','invoices','profiles'];const pairs=await Promise.all(names.map(async n=>{const{data:rows,error}=await supabase.from(n).select('*').limit(500);return[n,error?[]:rows||[]]}));setData(Object.fromEntries(pairs));setLoading(false)},[profile]);
+ useEffect(()=>{load()},[load]);
+ async function login(e){e.preventDefault();setBusy(true);setNotice('');const{data:d,error}=await supabase.auth.signInWithPassword({email,password});setBusy(false);if(error){setNotice(error.message);return}setSession(d.session);await loadProfile(d.session)}
+ async function logout(){await supabase.auth.signOut();setSession(null);setProfile(null);setData({})}
+ const lookup=useMemo(()=>data,[data]);
+ function val(k,v){const source={class_id:'classes',subject_id:'subjects',student_id:'students',assessment_id:'assessments',profile_id:'profiles'}[k];if(!source)return v??'—';const r=(lookup[source]||[]).find(x=>x.id===v);if(!r)return'—';return source==='students'?[r.first_name,r.last_name].join(' '):source==='profiles'?(r.full_name||r.email):source==='assessments'?r.term+' '+r.academic_year:r.name}
+ async function save(e){e.preventDefault();setSaving(true);const p={...form};if(section==='scores'){['first_ca','second_ca','examination'].forEach(k=>p[k]=Number(p[k]||0));if(p.first_ca>20||p.second_ca>20||p.examination>60){setSaving(false);setNotice('Maximum marks are 20, 20 and 60 respectively.');return}}if(section==='invoices')p.amount_due=Number(p.amount_due||0);const{error}=await supabase.from(cfg[section].table).insert(p);setSaving(false);if(error){setNotice('Could not save: '+error.message);return}setModal(false);setForm({});setNotice('Record saved successfully.');load()}
+ async function remove(id){if(!window.confirm('Delete this record?'))return;const{error}=await supabase.from(cfg[section].table).delete().eq('id',id);setNotice(error?'Delete failed: '+error.message:'Record deleted.');if(!error)load()}
+ const current=cfg[section],rows=current?(data[current.table]||[]).filter(r=>JSON.stringify(r).toLowerCase().includes(search.toLowerCase())):[];
+ const students=(data.students||[]).filter(x=>x.status==='Active').length, paid=(data.invoices||[]).filter(x=>x.status==='Paid').reduce((a,x)=>a+Number(x.amount_due||0),0);
+ if(!isSupabaseConfigured)return <main className="loginpage"><section className="loginbox"><h2>Supabase connection missing</h2><p>Check Vercel environment variables and redeploy.</p></section></main>;
+ if(!session||!profile)return <main className="loginpage"><section className="loginbox"><div className="brand"><span className="brandicon"><School/></span><div><b>SURE FOUNDATION ACADEMY</b><small>KNOWLEDGE IS POWER</small></div></div><div className="eyebrow"><ShieldCheck size={15}/> SCHOOL MANAGEMENT PORTAL</div><h1>Welcome back</h1><p className="muted">Sign in with your school account.</p>{notice&&<div className="alert">{notice}</div>}<form onSubmit={login}><label>Email address<input type="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label><button className="primary wide" disabled={busy}>{busy?'Signing in…':'Sign in'}</button></form><footer>Nursery · Primary · Junior Secondary</footer></section></main>;
+ if(profile.role!=='admin')return <main className="loginpage"><section className="loginbox"><h1>Welcome, {profile.full_name||profile.email}</h1><p>Your account role is {profile.role}. The administrator dashboard is restricted to administrators.</p><button className="primary wide" onClick={logout}>Sign out</button></section></main>;
+ return <div className="layout"><aside className="sidebar"><div className="brand"><span className="brandicon"><School/></span><div><b>SURE FOUNDATION</b><small>ACADEMY</small></div></div><p className="navcaption">SCHOOL MANAGEMENT</p><nav>{nav.map(([id,label,Icon])=><button key={id} className={'nav '+(section===id?'selected':'')} onClick={()=>{setSection(id);setSearch('');setNotice('')}}><Icon size={18}/>{label}</button>)}</nav><div className="sidefoot"><b>{profile.full_name||profile.email}</b><small>Administrator</small><button className="logout" onClick={logout}><LogOut size={16}/> Sign out</button></div></aside>
+ <main className="main"><header className="top"><div><small>SURE FOUNDATION ACADEMY</small><h2>{nav.find(x=>x[0]===section)?.[1]}</h2></div><button className="refresh" onClick={load}><RefreshCw size={17}/></button></header><div className="content">{notice&&<div className="notice">{notice}<button onClick={()=>setNotice('')}><X size={15}/></button></div>}
+ {section==='overview'?<><div className="welcome"><h1>Good day, {profile.full_name||'Administrator'} 👋</h1><p>Here is an overview of your school activities.</p></div><div className="stats"><Stat Icon={GraduationCap} label="Active students" value={students}/><Stat Icon={School} label="Classes" value={(data.classes||[]).length}/><Stat Icon={Users} label="Staff records" value={(data.staff||[]).length}/><Stat Icon={CircleDollarSign} label="Paid invoices" value={cash(paid)}/></div><div className="panels"><section className="panel"><h3>Quick actions</h3><p>Common administration tasks</p><div className="quick">{[['students','Register student'],['classes','Create class'],['subjects','Add subject'],['assessments','Set up assessment'],['attendance','Record attendance'],['invoices','Create invoice']].map(([id,t])=><button key={id} onClick={()=>{setSection(id);setForm({});setModal(true)}}><Plus size={16}/>{t}</button>)}</div></section><section className="panel"><h3>School information</h3><p>Portal configuration</p><dl><dt>School</dt><dd>Sure Foundation Academy</dd><dt>Location</dt><dd>Gummi, Zamfara State</dd><dt>Levels</dt><dd>Nursery, Primary, Junior Secondary</dd><dt>Assessment</dt><dd>20 + 20 + 60 = 100</dd></dl></section></div></>:<section className="panel records"><div className="recordhead"><div><h3>{nav.find(x=>x[0]===section)?.[1]}</h3><p>{rows.length} record(s)</p></div><button className="primary" onClick={()=>{setForm({});setModal(true)}}><Plus size={16}/> Add record</button></div><div className="tools"><div className="search"><Search size={16}/><input placeholder="Search records…" value={search} onChange={e=>setSearch(e.target.value)}/></div><button className="refresh" onClick={load}><RefreshCw size={16}/></button></div><div className="tablewrap"><table><thead><tr>{current.cols.map(k=><th key={k}>{k.replaceAll('_',' ')}</th>)}<th>Action</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}>{current.cols.map(k=><td key={k}>{k==='amount_due'?cash(r[k]):k==='is_active'?(r[k]?'Active':'Inactive'):val(k,r[k])}</td>)}<td><button className="delete" onClick={()=>remove(r.id)}>Delete</button></td></tr>)}{!rows.length&&<tr><td colSpan={current.cols.length+1} className="empty">{loading?'Loading…':'No records yet. Tap Add record to begin.'}</td></tr>}</tbody></table></div>{section==='scores'&&<p className="hint">Scores are out of 100: First CA 20, Second CA 20, Examination 60.</p>}</section>}</div></main>
+ {modal&&current&&<div className="backdrop" onClick={e=>{if(e.target===e.currentTarget)setModal(false)}}><section className="modal"><div className="modalhead"><div><h2>Add {nav.find(x=>x[0]===section)?.[1]}</h2><p>Enter the details below.</p></div><button className="refresh" onClick={()=>setModal(false)}><X size={17}/></button></div><form onSubmit={save}><div className="fields">{current.fields.map(([k,label,type,required,opts])=><label key={k}>{label}{type==='select'?<select required={!!required} value={form[k]??''} onChange={e=>setForm({...form,[k]:e.target.value})}><option value="">Select…</option>{opts.map(o=><option key={o}>{o}</option>)}</select>:['classes','subjects','students','assessments','profiles'].includes(type)?<select required={!!required} value={form[k]??''} onChange={e=>setForm({...form,[k]:e.target.value})}><option value="">Select…</option>{(lookup[type]||[]).map(x=><option key={x.id} value={x.id}>{type==='students'?x.first_name+' '+x.last_name:type==='profiles'?(x.full_name||x.email):type==='assessments'?x.term+' '+x.academic_year:x.name}</option>)}</select>:<input type={type} required={!!required} min={type==='number'?0:undefined} max={k==='first_ca'||k==='second_ca'?20:k==='examination'?60:undefined} step={type==='number'?'0.01':undefined} value={form[k]??''} onChange={e=>setForm({...form,[k]:e.target.value})}/>}</label>)}</div><div className="modalactions"><button type="button" className="secondary" onClick={()=>setModal(false)}>Cancel</button><button className="primary" disabled={saving}>{saving?'Saving…':'Save record'}</button></div></form></section></div>}
+ </div>
 }
