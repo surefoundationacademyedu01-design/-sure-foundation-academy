@@ -31,7 +31,7 @@ using (
     or exists (
       select 1 from public.learning_materials lm
       where lm.file_path = name
-        and (lm.is_published or public.can_teach_class(lm.class_id, lm.subject_id))
+        and ((lm.is_published and public.can_access_class(lm.class_id)) or public.can_teach_class(lm.class_id, lm.subject_id))
     )
   )
 );
