@@ -19,7 +19,7 @@ Deno.serve(async (req) => {
   if (!serviceKey) return json({ error: "Student account service is not configured." }, 500);
 
   const authHeader = req.headers.get("Authorization") || "";
-  const token = authHeader.replace(/^Bearer\\s+/i, "");
+  const token = authHeader.replace(/^Bearer\s+/i, "");
   if (!token) return json({ error: "Please sign in again." }, 401);
 
   const authClient = createClient(url, anonKey, { auth: { persistSession: false } });
