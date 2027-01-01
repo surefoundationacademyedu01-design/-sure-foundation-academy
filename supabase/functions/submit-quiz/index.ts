@@ -57,13 +57,15 @@ Deno.serve(async (req) => {
   if (attempt.submitted_at) return json({ error: "This quiz has already been submitted." }, 409);
 
   const { data: quiz, error: quizError } = await admin.from("lms_quizzes")
-    .select("id,class_id,is_published,duration_minutes,available_until")
+    .select("id,class_id,is_published,duration_minutes,available_from,available_until")
     .eq("id", attempt.quiz_id).maybeSingle();
   if (quizError || !quiz || !quiz.is_published || quiz.class_id !== student.class_id) {
     return json({ error: "This quiz is no longer available to your class." }, 403);
   }
 
   const now = Date.now();
+  if (quiz.available_from && now < new Date(quiz.available_from).getTime()) return json({ error: "This quiz is not available yet." }, 403);
+  if (quiz.available_until && now > new Date(quiz.available_until).getTime()) return json({ error: "The availability period for this quiz has ended." }, 403);
   const started = new Date(attempt.started_at).getTime();
   if (!Number.isFinite(started)) return json({ error: "Invalid quiz start time." }, 400);
   if (quiz.duration_minutes && now > started + Number(quiz.duration_minutes) * 60_000 + 90_000) {
