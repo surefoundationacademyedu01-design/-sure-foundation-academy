@@ -39,7 +39,7 @@ Deno.serve(async (req) => {
   const userId = authData.user.id;
   const { data: profile, error: profileError } = await admin
     .from("profiles").select("id, role, must_change_password, is_active").eq("id", userId).maybeSingle();
-  if (profileError || !profile || profile.role !== "student" || !profile.is_active || !profile.must_change_password) {
+  if (profileError || !profile || !["student", "teacher"].includes(profile.role) || !profile.is_active || !profile.must_change_password) {
     return json({ error: "This account is not eligible for a first-time password change." }, 403);
   }
 
