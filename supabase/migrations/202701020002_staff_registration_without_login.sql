@@ -31,7 +31,9 @@ CREATE TABLE IF NOT EXISTS public.staff_number_sequences (
 CREATE OR REPLACE FUNCTION public.generate_staff_number()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $$
+SECURITY DEFINER
+SET search_path = public
+AS $
 DECLARE
   current_year integer := EXTRACT(YEAR FROM CURRENT_DATE)::integer;
   next_number integer;
