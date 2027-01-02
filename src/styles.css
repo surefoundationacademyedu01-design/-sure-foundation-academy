@@ -565,3 +565,75 @@ tbody tr:hover td{background:#fbfdfb}
   .content:has(.lms-welcome) .fields { grid-template-columns: 1fr; gap: 12px; }
   .content:has(.lms-welcome) > .panels > .panel > h3 { margin-top: 27px; font-size: 17px; }
 }
+
+
+/* LMS feature launcher: one clear menu, one focused work page */
+.content:has(.lms-workspace-menu) .lms-workspace-menu {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 13px;
+  margin: 4px 0 22px;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 16px;
+  border: 1px solid #dfe9e2;
+  border-radius: 13px;
+  background: #fff;
+  color: #07552f;
+  text-align: left;
+  box-shadow: 0 5px 15px rgba(21,56,34,.045);
+  transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button:hover {
+  transform: translateY(-2px);
+  border-color: #c9d9cd;
+  box-shadow: 0 9px 20px rgba(21,56,34,.09);
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button.active {
+  border: 1px solid #07552f;
+  border-left: 5px solid #d6ad35;
+  background: #edf5ef;
+  box-shadow: 0 7px 18px rgba(7,85,47,.10);
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button > svg {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 11px;
+  background: #f0f5f1;
+  color: #07552f;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button.active > svg {
+  background: #07552f;
+  color: #fff;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button b {
+  color: #164b2c;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.content:has(.lms-workspace-menu) .lms-workspace-menu button small {
+  color: #708075;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media(max-width:900px) {
+  .content:has(.lms-workspace-menu) .lms-workspace-menu { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:560px) {
+  .content:has(.lms-workspace-menu) .lms-workspace-menu { grid-template-columns: 1fr; gap: 9px; }
+  .content:has(.lms-workspace-menu) .lms-workspace-menu button { min-height: 68px; padding: 12px; }
+}
