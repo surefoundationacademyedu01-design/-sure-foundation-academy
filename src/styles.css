@@ -69,3 +69,124 @@
 .sidebar-school-banner p{margin:0;color:#176b3a;font-size:9px;font-weight:850;letter-spacing:1.5px}
 .sidebar .navcaption{margin-top:0}
 @media(max-width:620px){.sidebar-school-banner{gap:5px;margin-bottom:8px;padding:3px 4px 9px}.sidebar-school-banner h1{font-size:18px}.sidebar-school-banner .brandicon{width:34px;height:34px}}
+
+
+
+/* Professional Fluent-inspired visual refinement */
+:root{
+  font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  color:#182b21;
+  background:#f4f7f5;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  --sfa-green:#176b3a;
+  --sfa-green-dark:#10552d;
+  --sfa-ink:#182b21;
+  --sfa-muted:#718078;
+  --sfa-line:#e2eae4;
+  --sfa-surface:#fff;
+}
+body{background:#f4f7f5;color:var(--sfa-ink)}
+button,input,select,textarea{font:inherit}
+button{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8bc6a0;outline-offset:2px}
+.layout{background:#f4f7f5}
+.sidebar{
+  width:258px;padding:20px 15px;background:#fff;
+  border-right:1px solid var(--sfa-line);
+  box-shadow:4px 0 22px rgba(24,58,37,.025)
+}
+.sidebar-school-banner{margin-bottom:20px;padding:8px 5px 19px;border-bottom:1px solid var(--sfa-line)}
+.sidebar-school-banner .brandicon{width:46px;height:46px;border-radius:15px;background:#eaf4ed;color:var(--sfa-green)}
+.sidebar-school-banner h1{font-size:17px;letter-spacing:.1px;line-height:1.3}
+.sidebar-school-banner p{font-size:9px;letter-spacing:1.8px}
+.navcaption{margin:10px 8px;color:#87958b;font-size:10px;letter-spacing:1.2px}
+.sidebar nav{gap:5px}
+.nav{min-height:43px;padding:10px 12px;border-radius:10px;color:#586a5f;font-size:13px;font-weight:600}
+.nav:hover{background:#f3f8f4;color:var(--sfa-green)}
+.nav.selected{background:#eaf4ed;color:var(--sfa-green);box-shadow:inset 3px 0 0 var(--sfa-green)}
+.sidefoot{border-color:var(--sfa-line);line-height:1.45}
+.main{width:calc(100% - 258px);margin-left:258px}
+.top{
+  min-height:104px;padding:13px 34px;background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--sfa-line);box-shadow:0 3px 16px rgba(27,62,39,.025)
+}
+.school-name-banner h1{font-size:clamp(22px,2.15vw,28px);letter-spacing:.55px}
+.school-name-banner h1 span,.school-name-banner h1 strong{color:var(--sfa-green)}
+.school-name-banner p{font-size:9px;letter-spacing:2.6px;color:#73877a}
+.top-page-row h2{font-size:16px;font-weight:650;color:#3b5143}
+.top small{color:#849289}
+.content{max-width:1480px;padding:30px 34px 44px}
+.welcome{margin-bottom:25px}
+.welcome h1{font-size:27px;letter-spacing:-.55px;color:#1a3324}
+.welcome p,.muted,.panel>p{color:var(--sfa-muted);line-height:1.6}
+.stat,.panel{
+  border:1px solid var(--sfa-line);border-radius:16px;background:#fff;
+  box-shadow:0 5px 20px rgba(26,62,39,.035)
+}
+.stat{min-height:91px;padding:18px}
+.stat span{width:43px;height:43px;border-radius:13px;background:#edf6ef;color:var(--sfa-green)}
+.stat small{color:#718078;font-size:11px;font-weight:550}
+.stat b{font-size:22px;letter-spacing:-.4px;color:#20382a}
+.panel{padding:22px}
+.panel h3{font-size:16px;font-weight:700;color:#20382a}
+.quick{gap:10px}
+.quick button{
+  min-height:47px;padding:12px 13px;border:1px solid #e4ece6;border-radius:11px;
+  background:#fbfdfb;color:#365542;font-weight:600
+}
+.quick button:hover{border-color:#b9d8c2;background:#f1f8f3;transform:translateY(-1px)}
+.primary{min-height:39px;padding:10px 16px;border-radius:10px;background:var(--sfa-green);font-size:12px;font-weight:700;box-shadow:0 2px 5px rgba(23,107,58,.12)}
+.primary:hover{background:var(--sfa-green-dark);box-shadow:0 4px 10px rgba(23,107,58,.16)}
+.secondary,.refresh{border-color:#dfe8e1;border-radius:10px;background:#fff;color:#4d6254}
+.secondary:hover,.refresh:hover{background:#f3f8f4;border-color:#c8ddce}
+.notice{border-radius:11px;line-height:1.55}
+.recordhead h3{font-size:18px;color:#20382a}
+.recordhead p{line-height:1.5}
+.tools{margin:18px 0 14px}
+.search{border-color:#dfe8e1;border-radius:10px;background:#fff}
+.search:focus-within{border-color:#83b996;box-shadow:0 0 0 3px #eaf5ed}
+.search input{background:transparent}
+.tablewrap{border:1px solid #e7eee8;border-radius:12px}
+table{border-collapse:separate;border-spacing:0}
+th{padding:13px 14px;background:#f6f9f6;color:#718078;font-size:10px;letter-spacing:.55px}
+td{padding:13px 14px;border-bottom:1px solid #edf2ee;color:#34483a;font-size:12px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:#fbfdfb}
+.delete{border-radius:8px}
+.fields input,.fields select,.loginbox input,.report-controls select,.report-controls input{
+  border-color:#dce6de;border-radius:10px
+}
+.fields input:focus,.fields select:focus,.loginbox input:focus{border-color:#82b995;outline:3px solid #edf7ef}
+.modal,.student-profile,.report-card-modal{border:1px solid #e5ece6;border-radius:18px;box-shadow:0 28px 90px rgba(17,42,25,.2)}
+.loginpage{background:radial-gradient(circle at 15% 15%,#dcefe1,transparent 34%),linear-gradient(135deg,#eef5ef,#f8faf8)}
+.loginbox{border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 24px 75px rgba(22,65,38,.11)}
+.loginbox h1{font-size:30px;letter-spacing:-.7px;color:#20382a}
+.loginbox input{padding:13px}
+.loginbox .primary{min-height:45px}
+@media(max-width:900px){
+ .sidebar{width:220px}.main{width:calc(100% - 220px);margin-left:220px}
+ .content{padding:24px 22px 36px}.top{padding-left:22px;padding-right:22px}
+}
+@media(max-width:620px){
+ .sidebar{position:static;width:100%;padding:10px 10px 8px;border-right:0;border-bottom:1px solid var(--sfa-line);box-shadow:0 3px 14px rgba(24,58,37,.035)}
+ .sidebar-school-banner{margin-bottom:8px;padding:4px 4px 10px}
+ .sidebar-school-banner h1{font-size:17px}
+ .sidebar nav{gap:5px;padding-bottom:2px}
+ .nav{min-height:38px;padding:8px 10px;border:1px solid #edf2ee;background:#fff}
+ .nav.selected{border-color:#d5e9da;box-shadow:inset 0 -2px 0 var(--sfa-green)}
+ .main{width:100%;margin:0}
+ .top{min-height:94px;padding:10px 13px;gap:8px}
+ .school-name-banner h1{font-size:clamp(18px,5vw,23px)}
+ .school-name-banner p{font-size:8px;letter-spacing:1.7px}
+ .content{padding:17px 12px 30px}
+ .welcome{margin-bottom:18px}.welcome h1{font-size:23px}
+ .stats{gap:9px}.stat{min-height:80px;padding:11px;border-radius:13px}
+ .stat span{width:35px;height:35px;border-radius:10px}.stat b{font-size:18px}
+ .panels{gap:12px}.panel{padding:16px;border-radius:14px}
+ .recordhead{gap:9px}.recordhead h3{font-size:16px}
+ th,td{padding:11px 10px}
+ .tablewrap{border-radius:10px}
+ .loginbox{padding:25px 20px}
+}
