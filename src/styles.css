@@ -234,3 +234,34 @@ tbody tr:hover td{background:#fbfdfb}
   .records td textarea{min-width:150px}
   .checkline{align-items:flex-start}
 }
+
+
+/* Official Sure Foundation Academy brand palette */
+:root{
+  --sfa-green:#07552f;
+  --sfa-green-dark:#043f23;
+  --sfa-gold:#d6ad35;
+  --sfa-gold-soft:#fbf5e4;
+  --sfa-ink:#172b20;
+  --sfa-muted:#718078;
+  --sfa-line:#e2eae4;
+}
+.brandicon{background:#e8f1eb;color:var(--sfa-green)}
+.eyebrow{color:var(--sfa-green)}
+.primary{background:var(--sfa-green);box-shadow:0 2px 5px rgba(7,85,47,.14)}
+.primary:hover{background:var(--sfa-green-dark);box-shadow:0 4px 12px rgba(7,85,47,.18)}
+.nav.selected{background:#e9f2ec;color:var(--sfa-green);box-shadow:inset 3px 0 0 var(--sfa-gold)}
+.nav:hover{color:var(--sfa-green);background:#f3f7f3}
+.stat span{background:#edf4ef;color:var(--sfa-green)}
+.quick svg{color:var(--sfa-gold)}
+.quick button:hover{border-color:#e5d59d;background:#fdfaf1}
+.checkline input,.quiz-option input{accent-color:var(--sfa-green)}
+.quiz-option:has(input:checked){border-color:var(--sfa-gold);background:var(--sfa-gold-soft)}
+.loginpage{background:radial-gradient(circle at 14% 14%,#e8f1eb,transparent 34%),radial-gradient(circle at 88% 84%,#f7efd8,transparent 29%),linear-gradient(135deg,#f3f7f4,#fbfaf5)}
+.loginbox{border-color:#fff;box-shadow:0 24px 75px rgba(7,55,30,.12)}
+.loginbox h1{color:var(--sfa-green)}
+.loginbox footer{border-color:#e8eee9}
+.school-name-banner .brandicon{background:#e8f1eb;color:var(--sfa-green)}
+.school-name-banner h1 span,.school-name-banner h1 strong{color:var(--sfa-green)}
+.school-name-banner p{color:#8a742d}
+.top-logout:hover{color:var(--sfa-green);border-color:#e5d59d;background:#fdfaf1}
