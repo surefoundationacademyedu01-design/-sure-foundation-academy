@@ -265,3 +265,13 @@ tbody tr:hover td{background:#fbfdfb}
 .school-name-banner h1 span,.school-name-banner h1 strong{color:var(--sfa-green)}
 .school-name-banner p{color:#8a742d}
 .top-logout:hover{color:var(--sfa-green);border-color:#e5d59d;background:#fdfaf1}
+
+
+/* Make the golden-yellow brand accent clearly visible */
+.loginbox{border-top:5px solid var(--sfa-gold)}
+.loginbox .brandicon{background:var(--sfa-gold);color:#173b26}
+.loginbox .brand small{color:#8a6b12}
+.loginbox .primary{background:var(--sfa-gold);color:#173b26;box-shadow:0 3px 9px rgba(126,95,15,.16)}
+.loginbox .primary:hover{background:#c49a20;color:#102b1c}
+.sidebar-school-banner{border-bottom:2px solid var(--sfa-gold)}
+.school-name-banner p{color:#8a6b12}
